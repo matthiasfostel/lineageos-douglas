@@ -1,0 +1,58 @@
+# Unpinned blobs from full_douglas-user 5.1.1 LVY48F 50.6.5.9_user_659664620 release-keys
+
+# Audio
+lib/hw/audio.primary.mt8163.so:vendor/lib/hw/audio.primary_amazon.mt8163.so
+lib/libaudiocompensationfilter.so:vendor/lib/libaudiocompensationfilter.so
+lib/libaudiocomponentengine.so:vendor/lib/libaudiocomponentengine.so
+lib/libaudiocustparam.so:vendor/lib/libaudiocustparam.so
+lib/libaudiodcrflt.so:vendor/lib/libaudiodcrflt.so
+lib/libaudiosetting.so:vendor/lib/libaudiosetting.so
+lib/libaudiostream.so:vendor/lib/libaudiostream.so
+lib/libaudiostream_jni.so:vendor/lib/libaudiostream_jni.so
+lib/libbessound_hd_mtk.so:vendor/lib/libbessound_hd_mtk.so
+lib/libblisrc.so:vendor/lib/libblisrc.so
+lib/libblisrc32.so:vendor/lib/libblisrc32.so
+lib/libcvsd_mtk.so:vendor/lib/libcvsd_mtk.so
+lib/libmsbc_mtk.so:vendor/lib/libmsbc_mtk.so
+lib/libmtklimiter.so:vendor/lib/libmtklimiter.so
+lib/libmtkplayer.so:vendor/lib/libmtkplayer.so
+lib/libmtkshifter.so:vendor/lib/libmtkshifter.so
+lib/libsmartvolume.so:vendor/lib/libsmartvolume.so
+lib/libspeech_enh_lib.so:vendor/lib/libspeech_enh_lib.so
+
+# Audio (Configs)
+etc/audio_device.xml
+
+# Camera (tuning)
+lib/libcameracustom.so:vendor/lib/libcameracustom_douglas.so
+
+# Camera (tuning logic) - from checkers
+-system/vendor/lib/libcameracustom.so:vendor/lib/libcameracustom_n.so|6cf014899b5bcdf53b8373920207741c70f4ea2a|066f7c97af590f60cb9cd70c56279077eae527d0
+
+# NVRAM
+bin/nvram_daemon:vendor/bin/nvram_daemon
+lib/libcustom_nvram.so:vendor/lib/libcustom_nvram.so
+lib/libfile_op.so:vendor/lib/libfile_op.so
+lib/libnvram.so:vendor/lib/libnvram.so
+lib/libnvram_daemon_callback.so:vendor/lib/libnvram_daemon_callback.so
+lib/libnvram_platform.so:vendor/lib/libnvram_platform.so
+lib/libnvramagentclient.so:vendor/lib/libnvramagentclient.so
+
+# Sensors
+lib/hw/sensors.mt8163.so:vendor/lib/libsensors.mt8163.so
+lib/libhwm.so:vendor/lib/libhwm.so
+
+# Touch Firmware
+system/etc/firmware/gt9xx_fw.bin:vendor/firmware/gt9xx_fw.bin
+
+# WMT - from mt8163/android_vendor_amazon_karnak (lineage-18.1); firmware unpinned, see README
+vendor/bin/wmt_launcher|35bf3450c5fb1f08f2df30c82a795fae548c93b3
+vendor/bin/wmt_loader|1c838246b6029ed73a35a2e944020f71d47db026
+vendor/firmware/ROMv2_lm_patch_1_0_hdr.bin
+vendor/firmware/ROMv2_lm_patch_1_1_hdr.bin
+vendor/firmware/WIFI_RAM_CODE_8163
+vendor/firmware/WMT_SOC.cfg|9ee55ee0c5b3437d0470599db530a4f33d6995cb
+
+# Thermal
+etc/.tp/thermal.conf:vendor/etc/.tp/thermal.conf
+etc/.tp/thermal.off.conf:vendor/etc/.tp/thermal.off.conf

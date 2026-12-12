@@ -1,0 +1,15 @@
+prebuilt_etc {
+    name: "init.target.douglas.rc",
+    filename: "init.target.rc",
+    src: "init.target.douglas.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.douglas.conn.rc",
+    filename: "init.douglas.conn.rc",
+    src: "init.douglas.conn.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
