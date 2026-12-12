@@ -42,7 +42,7 @@ log() { printf '\n==> %s\n' "$*"; }
 PACKAGES=(
     bc bison build-essential ccache curl flex g++-multilib gcc-multilib git
     git-lfs gnupg gperf imagemagick lib32readline-dev lib32z1-dev libelf-dev
-    "lz4|liblz4-tool" "libsdl1.2-compat-dev|libsdl1.2-dev" libssl-dev
+    "lz4|liblz4-tool" "libsdl1.2-dev|libsdl1.2-compat-dev" libssl-dev
     "libxml2-16|libxml2" libxml2-utils lzop pngcrush rsync schedtool
     squashfs-tools xsltproc zip zlib1g-dev python3 python-is-python3
     "libncurses-dev|libncurses5-dev" "lib32ncurses-dev|lib32ncurses5-dev"
@@ -51,12 +51,15 @@ PACKAGES=(
 deps() {
     log "Installing build dependencies"
     sudo apt-get update
-    local pick=() alt p found
+    local pick=() alt p found c
     for alt in "${PACKAGES[@]}"; do
         found=""
         IFS='|' read -ra opts <<< "$alt"
         for p in "${opts[@]}"; do
-            if apt-cache show "$p" >/dev/null 2>&1; then found="$p"; break; fi
+            # Require an installable version: 'apt-cache show' also succeeds
+            # for packages apt only knows as referenced (no candidate).
+            c=$(apt-cache policy "$p" 2>/dev/null | awk '/Candidate:/{print $2}')
+            if [ -n "$c" ] && [ "$c" != "(none)" ]; then found="$p"; break; fi
         done
         if [ -n "$found" ]; then pick+=("$found"); else echo "skipped (not available): $alt"; fi
     done
